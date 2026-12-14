@@ -1,0 +1,32 @@
+stages:
+  - check
+  - test
+  - build
+
+default:
+  image: alpine:latest
+
+check-files:
+  stage: check
+  script:
+    - echo "Checking repository structure"
+    - ls -la
+    - test -f README.md
+    - test -d img
+
+test-readme:
+  stage: test
+  script:
+    - echo "Checking README.md"
+    - test -s README.md
+    - wc -l README.md
+
+build-archive:
+  stage: build
+  script:
+    - tar czf solution.tar.gz README.md img
+    - ls -lh solution.tar.gz
+  artifacts:
+    paths:
+      - solution.tar.gz
+    expire_in: 1 week
